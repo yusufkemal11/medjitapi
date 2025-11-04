@@ -1,0 +1,16 @@
+from django.db import models
+
+
+class Urun(models.Model):
+    ad = models.CharField(max_length=200)
+    miktar = models.PositiveIntegerField()
+    fiyat = models.DecimalField(max_digits=10, decimal_places=2)
+    tedarikci = models.CharField(max_length=200)
+    olusturma_tarihi = models.DateTimeField(auto_now_add=True)
+    guncelleme_tarihi = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-olusturma_tarihi']
+
+    def __str__(self):
+        return self.ad
